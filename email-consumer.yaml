@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: email-consumer
+  namespace: demo
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: email-consumer
+
+  template:
+    metadata:
+      labels:
+        app: email-consumer
+
+    spec:
+      containers:
+        - name: email-consumer
+          image: email-consumer:latest
+          imagePullPolicy: Never
+
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+
+            limits:
+              memory: "256Mi"
+              cpu: "500m"

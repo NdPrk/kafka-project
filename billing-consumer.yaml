@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: billing-consumer
+  namespace: demo
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: billing-consumer
+
+  template:
+    metadata:
+      labels:
+        app: billing-consumer
+
+    spec:
+      containers:
+        - name: billing-consumer
+          image: billing-consumer:latest
+          imagePullPolicy: Never
+
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
